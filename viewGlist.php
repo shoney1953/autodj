@@ -33,7 +33,7 @@ $pidCompare = 0;
     
     
       echo '<li><a href="showdrive.php" >Show Google Songs</a></li>';
-      echo '<li><a href="actions/displayPlaylist.php" >Back to Google Playlists</a></li>';
+      echo '<li><a href="actions/displayPlayList.php" >Back to Google Playlists</a></li>';
 
    } 
    ?>
