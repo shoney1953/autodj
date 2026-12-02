@@ -71,30 +71,6 @@ downloadPlyBtn.addEventListener("click", () => {
 function getPlaylist1() {
   let playList = JSON.parse(localStorage.myPlaylist);
 
-  //    const url = "/actions/getPlaylist.php";
-  //    let h = new Headers;
-  //    h.append ("Content-type", "application/json");
-
-  //   let options = {
-  //     method: "POST",
-  //     headers: h,
-  //     body: JSON.stringify(playList)
-  //   }
-  // let req = new Request(url, options);
-  // fetch(req)
-  //     .then((res) => {
-  //         if(!res.ok) {
-  //             throw new Error('oops res not ok');
-  //         }
-  //        return res.json();
-  //     }
-  //   )
-  //     .then((res) => console.log("Success:", result))
-
-  //     .catch( (err) => {
-  //         console.log('Error', err);
-
-  //     })
   var request = new XMLHttpRequest();
   try {
     request.open("POST", "actions/getPlaylist.php", false);

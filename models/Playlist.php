@@ -11,6 +11,8 @@ class Playlist {
     public $datecreated;
     public $description;
     public $jsonPlaylist;
+    public $playlisttype;
+    public $duration;
 
     // Constructor with DB
     public function __construct($db) {
@@ -21,7 +23,7 @@ class Playlist {
     public function read() {
       // Create query
       $query = 'SELECT u.username as username, 
-      p.id, p.name, p.userid, p.datecreated, p.description, p.jsonPlaylist
+      p.id, p.name, p.userid, p.datecreated, p.description, p.jsonPlaylist, p.playlisttype, p.duration
        FROM ' . $this->table . ' p
        LEFT JOIN
         users u ON p.userid = u.id
@@ -61,6 +63,8 @@ class Playlist {
           $this->datecreated = $row['datecreated'];
           $this->description = $row['description'];
           $this->jsonPlaylist = json_decode($row['jsonPlaylist']);
+          $this->playlisttype = $row['playlisttype'];
+          $this->duration = $row['duration'];
 
         
 
@@ -90,7 +94,8 @@ class Playlist {
     public function create() {
           // Create query
           $query = 'INSERT INTO ' . $this->table . 
-          ' SET name = :name, userid = :userid, description = :description, jsonPlaylist = :jsonPlaylist';
+          ' SET name = :name, userid = :userid, description = :description, 
+          jsonPlaylist = :jsonPlaylist, playlisttype = :playlisttype, duration = :duration';
 
 
           // Prepare statement
@@ -104,6 +109,8 @@ class Playlist {
           $stmt->bindParam(':userid', $this->userid);
           $stmt->bindParam(':description', $this->description);
           $stmt->bindParam(':jsonPlaylist', $this->jsonPlaylist);
+          $stmt->bindParam(':playlisttype', $this->playlisttype);
+          $stmt->bindParam(':duration', $this->duration);
 
           // Execute query
           if ($stmt->execute()) {
@@ -122,7 +129,8 @@ class Playlist {
           // Create query
       
           $query = 'UPDATE ' . $this->table . 
-          ' SET name = :name, userid = :userid, jsonPlaylist = :jsonPlaylist, description = :description
+          ' SET name = :name, userid = :userid, jsonPlaylist = :jsonPlaylist, description = :description,
+           playlisttype = :playlisttype, duration = :duration 
           WHERE id = :id';
           
 
@@ -138,6 +146,8 @@ class Playlist {
           $stmt->bindParam(':userid', $this->userid);
           $stmt->bindParam(':description', $this->description);
           $stmt->bindParam(':jsonPlaylist', $this->jsonPlaylist);
+          $stmt->bindParam(':playlisttype', $this->playlisttype);
+          $stmt->bindParam(':duration', $this->duration);
 
           // Execute query
           if($stmt->execute()) {

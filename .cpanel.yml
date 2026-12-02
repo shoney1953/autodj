@@ -19,6 +19,7 @@ deployment:
     - /bin/cp songlist.php $DEPLOYPATH
     - /bin/cp stream.php $DEPLOYPATH
     - /bin/cp viewlist.php $DEPLOYPATH
+    - /bin/cp viewGlist.php $DEPLOYPATH
     - /bin/cp -R actions $DEPLOYPATH
     - /bin/cp -R config $DEPLOYPATH
     - /bin/cp -R css $DEPLOYPATH

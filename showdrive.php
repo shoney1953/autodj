@@ -2,6 +2,7 @@
 session_start();
 $_SESSION['gdriveFolders'] = [];
 $_SESSION['gdriveSongs'] = [];
+
 require_once 'vendor/autoload.php';
 
 require_once 'config/Database.php';
@@ -40,7 +41,7 @@ $folderNames = [];
 /**
  * Lists all files inside a specific Google Drive folder.
  */
-function listFilesInFolder(string $folderId, $driveService) {
+function listFilesInFolder(string $folderId, Drive $driveService) {
     try {
    
         $filesList = [];
@@ -106,14 +107,13 @@ foreach ($files as $file) {
     }
 
    }
-      
-
 
 foreach ($folders as $folderName => $val) {
   $folderNames[$folderName] = $val['folderName'];
 }
 
 array_multisort($folderNames, SORT_ASC, $folders);
+
 $folderNum = 0;
 foreach ($folders as $folder) {
       $subFolderId = $folder['folderId'];
@@ -121,6 +121,7 @@ foreach ($folders as $folder) {
       $subFolderFiles = listFilesInFolder($subFolderId, $driveService);
       foreach ($subFolderFiles as $subFile) {
           $tempArray = ["songFolder" => $folderNum, "songName" => $subFile['name'], "mimeType" => $subFile['mimeType'], "fileId" => $subFile['id']];
+    
           array_push($songs, $tempArray) ;
        
       }
@@ -156,16 +157,8 @@ $_SESSION['gdriveSongs'] = $songs;
     
       echo '<li><a href="logout.php">Logout</a></li>';
       echo '<li><a href="index.php" > Home</a></li>';
-       echo '<li><a href="randomplaylist.php">Google Drive Playlists</a></li>';
-      // echo '<li><a href="songlist.php" > Show Song Lists</a></li>';
-
-      // echo '<li><a href="playlists.php"> Manage Playlists</a></li>';
-
-      // echo '<li><a href="findSong.php"> Find a Song</a></li>';
-
-      // echo '<li><a href="manageRequests.php"> Manage Request Songs</a></li>';
-      
-      // echo '<li><a href="addSong.php">Add Song to GDRIVE</a></li>';
+       echo '<li><a href="randomplaylist.php" onclick="getGPlaylist1()">Google Drive Playlists</a></li>';
+       
 
    } 
     ?>
@@ -175,8 +168,9 @@ $_SESSION['gdriveSongs'] = $songs;
     </div>
 </nav>
 
+
 <div class="main2" id="main">
-  
+
  
 </div>
 
@@ -218,6 +212,19 @@ $_SESSION['gdriveSongs'] = $songs;
 <script>
     var folderArray = <?php echo json_encode($folders); ?>;
   var songArray = <?php echo json_encode($songs); ?>;
+
+function getGPlaylist1() {
+
+  var request = new XMLHttpRequest();
+  try {
+    request.open("POST", "actions/getGPlaylist.php", true);
+    request.setRequestHeader("Content-type", "application/json");
+    request.send(localStorage.googlePlaylist);
+  } catch (exception) {
+    console.log("no existing playlist");
+    alert("no existing playlist");
+  }
+}
 </script>
    <script src="js/showdrive.js"></script>
 

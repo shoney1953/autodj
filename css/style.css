@@ -82,6 +82,28 @@ header h3 {
   justify-content: center;
   background-color: rgba(252, 237, 237, 0.2);
 }
+.button-container2 {
+  background-color: transparent;
+  display: grid;
+  border-radius: 15px;
+  grid-template-columns: repeat(2, max-content);
+  grid-gap: 1px;
+  overflow: auto;
+  align-items: left;
+  justify-content: left;
+  z-index: 10;
+}
+.button-container3 {
+  background-color: transparent;
+  display: grid;
+  border-radius: 15px;
+  grid-template-columns: repeat(3, max-content);
+  grid-gap: 1px;
+  overflow: auto;
+  align-items: left;
+  justify-content: left;
+  z-index: 10;
+}
 .button-container6 {
   background-color: transparent;
   display: grid;
@@ -106,6 +128,18 @@ header h3 {
 }
 
 .button-container h4 {
+  color: #2a167a;
+  padding: 5px 5px;
+  font-style: italic;
+  font-weight: bolder;
+}
+.button-container2 h4 {
+  color: #2a167a;
+  padding: 5px 5px;
+  font-style: italic;
+  font-weight: bolder;
+}
+.button-container3 h4 {
   color: #2a167a;
   padding: 5px 5px;
   font-style: italic;
@@ -231,9 +265,7 @@ header h3 {
   padding: 0.5em 0;
   margin-top: 5%;
   overflow: auto;
-
   background-color: rgba(190, 197, 186, 0.5);
-
   max-width: 100%;
 }
 .playlist-container ul {
@@ -725,6 +757,28 @@ footer {
   font-size: 1rem;
   align-items: center;
   justify-content: center;
+}
+legend {
+  font-weight: bold;
+  background: rgb(55, 94, 58);
+  color: white;
+  padding: 5px;
+  border-radius: 4px;
+  text-align: left;
+  width: 100%;
+}
+fieldset {
+  width: 100%;
+  padding: 2px;
+  margin: 0 auto;
+}
+
+fieldset legend a:link,
+fieldset legend a:visited,
+fieldset legend a:hover,
+fieldset legend a:active {
+  text-decoration: none;
+  color: white;
 }
 table {
   width: 90%;

@@ -13,12 +13,16 @@ $fileId = $_GET['id'];
 $mimetype = filter_input(INPUT_GET, 'mimetype', FILTER_SANITIZE_SPECIAL_CHARS);
 
 if (!$fileId) {
+  
     header("HTTP/1.1 400 Bad Request");
     die("Missing file ID.");
+    
 }
 if (!$mimetype) {
+  
     header("HTTP/1.1 400 Bad Request");
     die("Missing mimetype.");
+   
 }
 $database = new Database();
 $db = $database->connect();
@@ -51,6 +55,7 @@ try {
 
     // 5. Download and stream the file contents directly to output
     $response = $driveService->files->get($fileId, ['alt' => 'media']); 
+
  
     $stream = $response->getBody();
 
@@ -60,6 +65,7 @@ try {
     }
     
 } catch (Exception $e) {
+
     header("HTTP/1.1 500 Internal Server Error");
     echo "Error streaming file: " . $e->getMessage();
 }

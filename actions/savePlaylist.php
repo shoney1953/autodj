@@ -24,6 +24,7 @@ if (isset($_POST['playlistName'])) {
  if (isset($_POST['description'])) {
   $playList->description = $_POST['description'];
 } 
+$playList->playlisttype = "INTERNAL";
 $playList->userid = $_SESSION['userid'];
 $playList->jsonPlaylist = $_SESSION['current_playlist'];
 $playList->create();

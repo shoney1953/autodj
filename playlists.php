@@ -32,7 +32,8 @@ if ($rowCount > 0) {
             'userid' => $userid,
             'datecreated' => $datecreated,
             'description' => $description,
-            'jsonPlaylist' => $jsonPlaylist
+            'jsonPlaylist' => $jsonPlaylist,
+            'playlisttype' => $playlisttype
 
         );
         array_push($playlistArray, $playlist_item);
@@ -56,7 +57,8 @@ if ($rowCount > 0) {
             'username' => $username,
             'datecreated' => $datecreated,
             'description' => $description,
-            'jsonPlaylist' => $jsonPlaylist
+            'jsonPlaylist' => $jsonPlaylist,
+            'playlisttype' => $playlisttype
 
         );
            array_push($allPlaylistArray, $playlist_item);
@@ -129,6 +131,7 @@ if ($rowCount > 0) {
             echo '<th>ID</th>';
             echo '<th>Playlist Name</th>';
             echo '<th>Description</th>';
+            echo '<th>Type</th>';
             echo '<th>Date Created</th>';
             echo '</tr>';
             echo '</thead>';
@@ -145,6 +148,7 @@ if ($rowCount > 0) {
                    echo '<td><a href="'.$pd.'">'.$playlist['id'].'</a></td>';
                   echo '<td>'.$playlist['name'].'</td>';
                   echo '<td>'.$playlist['description'].'</td>';
+                   echo '<td>'.$playlist['playlisttype'].'</td>';
                   echo '<td>'.substr($playlist['datecreated'],0,10).'</td>';
                   echo '</tr>';
             }
@@ -185,14 +189,14 @@ if ($rowCount > 0) {
             echo '<table>';
             echo '<thead>';
             echo '<tr>';
-            echo '<th colspan="6">Other Saved Playlists Click on ID for Description</th>';
+            echo '<th colspan="7">Other Saved Playlists Click on ID for Description</th>';
             echo '</tr>';
             echo '<tr>';
             echo '<th>User Name</th>';
             echo '<th>ID</th>';
             echo '<th>Make Current Playlist?</th>';
             echo '<th>Playlist Name</th>';            
- 
+            echo '<th>Type</th>';    
             echo '<th>Date Created</th>';
             echo '</tr>';
             echo '</thead>';
@@ -207,12 +211,12 @@ if ($rowCount > 0) {
                   echo '<td><a href="'.$pd.'">'.$aplaylist['id'].'</a></td>';
                    echo "<td><input type='checkbox' name='".$mc."'></td>";
                   echo '<td>'.$aplaylist['name'].'</td>';
-         
+                  echo '<td>'.$aplaylist['playlisttype'].'</td>';
                   echo '<td>'.substr($aplaylist['datecreated'],0,10).'</td>';
 
                   echo '</tr>';
             }
-            echo '<tr><td colspan="6"><button class="list-Btn" type="submit" name="SubmitProcessPlaylist">Process Playlist(s)</button></td></tr>';
+            echo '<tr><td colspan="7"><button class="list-Btn" type="submit" name="SubmitProcessPlaylist">Process Playlist(s)</button></td></tr>';
             echo '</form>';
             echo '</tbody>';
             echo '</table>';

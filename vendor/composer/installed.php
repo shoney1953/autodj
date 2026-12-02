@@ -5,7 +5,7 @@
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '29e51f07ad1f58e117b814d57f70796891ff85b2',
+        'reference' => '53a4d43ef9cde2b0c79fd0d6230d426c44c27034',
         'name' => '__root__',
         'dev' => true,
     ),
@@ -16,7 +16,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '29e51f07ad1f58e117b814d57f70796891ff85b2',
+            'reference' => '53a4d43ef9cde2b0c79fd0d6230d426c44c27034',
             'dev_requirement' => false,
         ),
         'firebase/php-jwt' => array(
@@ -80,6 +80,15 @@
             'install_path' => __DIR__ . '/../guzzlehttp/psr7',
             'aliases' => array(),
             'reference' => 'cdc139396207a5eba10c242d241fb014cb098390',
+            'dev_requirement' => false,
+        ),
+        'james-heinrich/getid3' => array(
+            'pretty_version' => 'v1.9.28',
+            'version' => '1.9.28.0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../james-heinrich/getid3',
+            'aliases' => array(),
+            'reference' => 'be83ea6ffbdac0301d83bee0d42f09e2a41bd0dd',
             'dev_requirement' => false,
         ),
         'monolog/monolog' => array(

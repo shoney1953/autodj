@@ -27,6 +27,9 @@ let j = 0;
 let i = 0;
 
 songArray.forEach(createSongTitles);
+songTitles.push(tempArray);
+folderArray.forEach(createBox);
+
 function createSongTitles(song, index) {
   if (song.songFolder === indexStart) {
     tempArray.push(song);
@@ -38,10 +41,6 @@ function createSongTitles(song, index) {
     indexStart++;
   }
 }
-
-songTitles.push(tempArray);
-
-folderArray.forEach(createBox);
 
 function createBox(item, index) {
   const box = document.createElement("div");
@@ -117,6 +116,7 @@ async function audioPlay(songItem) {
   playBtn.querySelector("i.fas").classList.add("fa-pause");
   audioSRC.src = sourceUrl;
   audioSRC.type = songItem.mimeType;
+  console.log(audioSRC);
   try {
     // .play() is called synchronously, but returns a Promise
     await audioCntl.load();
@@ -152,19 +152,39 @@ audioCntl.addEventListener("ended", () => {
   audioPlay(songsFromFolder[songFolderIX]);
 });
 
-function findSongId(item, index) {
+async function findSongId(item, index) {
   if (item.songName === songToPlay) {
     musicContainer.classList.add("play");
     playBtn.querySelector("i.fas").classList.remove("fa-play");
     playBtn.querySelector("i.fas").classList.add("fa-pause");
     musicName.innerText = `${songToPlay}`;
     let sourceUrl = `stream.php?id=${item.fileId}&mimetype=${item.mimeType}`;
-
+    console.log(sourceUrl);
     audioSRC.src = sourceUrl;
     audioSRC.type = item.mimeType;
+    try {
+      // .play() is called synchronously, but returns a Promise
+      await audioCntl.load();
+    } catch (error) {
+      console.log(error);
+      console.error(
+        "Audio Load Failed (e.g., blocked by browser autoplay policy):",
+        error,
+      );
+    }
+    // audioCntl.load();
+    try {
+      // .play() is called synchronously, but returns a Promise
 
-    audioCntl.load();
-    audioCntl.play();
+      await audioCntl.play();
+    } catch (error) {
+      console.log(error);
+      console.error(
+        "Audio playback Failed (e.g., blocked by browser autoplay policy):",
+        error,
+      );
+    }
+    // audioCntl.play();
   }
 }
 

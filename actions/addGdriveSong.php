@@ -41,7 +41,7 @@ if (isset($_POST['submitGUpload'])) {
     makeDir($fileDestination);
     $fileDestination .= "/".$newFileName;
   
-    var_dump($fileDestination);
+
     move_uploaded_file($fileTemp, $fileDestination);
   } else {
         $redirect = "Location: ".$_SESSION['requrl']."?error=filetype";
