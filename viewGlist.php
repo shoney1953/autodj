@@ -6,6 +6,7 @@ $allPlaylists = $_SESSION['allGPlaylists'];
 $songlistArray = [];
 $songNumber = 0;
 $numGet = 0;
+$pidCompare = 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -57,7 +58,12 @@ $numGet = 0;
        } else {
            $numGet = $_GET['id'];
        }
-        if ($playlist['id'] === $numGet) {
+       if (is_string($playlist['id'])) {
+         $pidCompare = (int)$playlist['id'];
+       } else {
+        $pidCompare = $playlist['id'];
+       }
+        if ($pidCompare === $numGet) {
    
           $songlistArray = json_decode($playlist['jsonPlaylist']);
 
