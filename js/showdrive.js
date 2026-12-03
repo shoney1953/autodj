@@ -75,7 +75,6 @@ function createBox(item, index) {
 }
 
 function processBoxClick(event) {
-  console.log("processboxclick", event.target.tagName);
   if (event.target.tagName === "LI") {
     songClicked = event.target.textContent;
 
@@ -94,7 +93,7 @@ function processBoxClick(event) {
 }
 
 function findFolderNum(item, index) {
-  if (item.folderName.toUpperCase() === folderToPlay) {
+  if (item.folderName.toUpperCase().trim() === folderToPlay.trim()) {
     folderNumToPlay = index;
 
     songsFromFolder = [];
@@ -116,7 +115,7 @@ async function audioPlay(songItem) {
   playBtn.querySelector("i.fas").classList.add("fa-pause");
   audioSRC.src = sourceUrl;
   audioSRC.type = songItem.mimeType;
-  console.log(audioSRC);
+
   try {
     // .play() is called synchronously, but returns a Promise
     await audioCntl.load();
@@ -159,14 +158,13 @@ async function findSongId(item, index) {
     playBtn.querySelector("i.fas").classList.add("fa-pause");
     musicName.innerText = `${songToPlay}`;
     let sourceUrl = `stream.php?id=${item.fileId}&mimetype=${item.mimeType}`;
-    console.log(sourceUrl);
+
     audioSRC.src = sourceUrl;
     audioSRC.type = item.mimeType;
     try {
       // .play() is called synchronously, but returns a Promise
       await audioCntl.load();
     } catch (error) {
-      console.log(error);
       console.error(
         "Audio Load Failed (e.g., blocked by browser autoplay policy):",
         error,
@@ -178,7 +176,6 @@ async function findSongId(item, index) {
 
       await audioCntl.play();
     } catch (error) {
-      console.log(error);
       console.error(
         "Audio playback Failed (e.g., blocked by browser autoplay policy):",
         error,
