@@ -65,6 +65,10 @@ $playList->duration = round(($totDuration/60), 2);
 $playList->create();
 $playlistArray = json_decode($playList->jsonPlaylist);
   }
+
+    $redirect = "Location: ".$_SESSION['googleplaylisturl'];
+  header($redirect);
+  exit;  
 }
 
 function getSongDuration(array &$song, Drive $driveService) {
@@ -102,58 +106,3 @@ if (isset($fileInfo['playtime_seconds'])) {
 
 
 ?>
-<!DOCTYPE html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../css/style.css" />
-
-    <title>Saved Playlist</title>
-  </head>
-
-<body>
-   <nav class="nav">
-    <div class="container">
-      <ul>
-       <?php
-
-   if (isset($_SESSION['username'])) {
-    
-      echo '<li><a href="../logout.php">Logout</a></li>';
-      echo '<li><a href="../index.php" > Home</a></li>';
-
-      echo '<li><a href="../showdrive.php"> Google Drive Song Lists</a></li>';
-      echo '<li><a href="../randomplaylist.php"> Back to Playlists</a></li>';
-    
-   } 
-    ?>
-      </ul>
-   
-      <h4 class="warning">WARNING: Many Songs will NOT play in the browser FIREFOX</h4>
-    </div>
-</nav>
-  <div class='content'>
-    <br>
-
-    <h3>Saving Playlist</h3>
-    
-
-  <?php
-  if ($playlistFound) {
-     echo '<h1>'.$playList->name.' Playlist Saved </h1>';
-  } else {
-    echo '<h1> No Playlist Found </h1>';
-  }
-  ?>
-
-  </div>
-</body>
-
-<?php
-  require '../footer.php';
-  ?> 
-  </html>

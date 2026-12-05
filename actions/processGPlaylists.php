@@ -12,18 +12,13 @@ $songNumber = 0;
 $jsonArray = '';
 
 if (isset($_POST['SubmitGProcessPlaylist']) ) {
-  foreach ($playListArray as $pl) {
-     $dp = 'delCHK'.$pl["id"]; 
-
-     if (isset($_POST["$dp"])) {
-      $playList->id = $pl['id'];
-      $playList->delete();
+ 
       $redirect = "Location: ".$_SESSION['googleplaylisturl'];
        header($redirect);
       exit;  
-     }
+     
 
-  }
+  
  
 }
  

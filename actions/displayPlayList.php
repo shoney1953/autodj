@@ -27,6 +27,7 @@ $client->setAuthConfig($google->servicekey); // <--- Using the database-sourced 
 
 $driveService = new Drive($client);
 $_SESSION['displayplaylisturl'] = $_SERVER['REQUEST_URI']; 
+var_dump($_SESSION['displayplaylisturl']);
 $playlistArray = [];
  $songNum = 1;
 $randomArray = [];
@@ -110,7 +111,6 @@ if (isset($fileInfo['playtime_seconds'])) {
 
       <fieldset>
     <legend>SAVE CURRENT PLAYLIST</legend>   
-
 
   <form method="POST" action="savePlaylistGoogle.php">
   
