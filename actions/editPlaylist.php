@@ -119,7 +119,7 @@ $_SESSION['editGoogleArray'] = $playListArray;
       echo "<td><input type='checkbox' name='".$mvChk."'> <input type='number' name='".$mvto."' min='1' max='".$max."'></td>";
       // echo "<td><input type='number' name='".$mvto."' min='1' max='".$max."'></td>";
       echo "<td>".$song[0]."</td>";
-      echo "<td>".$song[1]."</td>";
+      echo "<td>".strstr($song[1],".",true)."</td>";
       $dur = 0;
       if (count($song) > 4) {
         $dur = $song[4];

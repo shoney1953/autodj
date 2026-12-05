@@ -156,7 +156,7 @@ if (isset($fileInfo['playtime_seconds'])) {
                 echo '<tr>';
                 echo '<td title="click on number to play">'.$songNum.'</td>';
                 echo '<td>'.$song[0].'</td>';
-                echo '<td>'.$song[1].'</td>';
+                echo '<td>'.strstr($song[1],".",true).'</td>';
                 echo '<td>'.$song[4].'</td>';
                 echo '</tr>';
                 $songNum++;

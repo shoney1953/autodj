@@ -184,7 +184,8 @@ if (isset($fileInfo['playtime_seconds'])) {
   <legend>Google Playlist Options</legend>
   <div class="button-container3">
   
-  <button id="randomBtn" class="list-Btn">Create New Playlist</button>
+  <!-- <button id="randomBtn" class="list-Btn">Create New Playlist</button> -->
+   <button class="list-Btn" ><a onclick="getGPlaylist1()" href="createPlayList.php">Customize and Create a New Playlist</a></button>
   <button class="list-Btn" ><a onclick="getGPlaylist1()" href="actions/displayPlayList.php">Display Current Playlist</a></button>
   <button class="list-Btn" ><a onclick="getGPlaylist1()" href="actions/editPlaylist.php">Edit Current Playlist</a></button>
   </div>
