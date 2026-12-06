@@ -116,7 +116,7 @@ ecs = new Dance(
 ecs.setBtn();
 foxtrot = new Dance("Foxtrot", songTitles[6], 4, "Ballroom", "FOXTROTbtn");
 foxtrot.setBtn();
-hustle = new Dance("Foxtrot", songTitles[7], 4, "Ballroom", "HUSTLEbtn");
+hustle = new Dance("Hustle", songTitles[7], 4, "Ballroom", "HUSTLEbtn");
 hustle.setBtn();
 
 linedance = new Dance(
@@ -222,6 +222,7 @@ form.addEventListener("submit", (event) => {
 
   // Convert to a standard JavaScript object
   const data = Object.fromEntries(formData.entries());
+  console.log(data);
   updateCounts();
   createPlaylist();
 
@@ -296,6 +297,7 @@ function createPlaylist() {
     if (danceArray[i].numberOfSongs === 0) {
       maxCount = 0;
     }
+
     for (j = 0; j < maxCount; j++) {
       let songIndex = danceArray[i].selectRandomSong();
 
