@@ -11,16 +11,6 @@ $songlistArray = [];
 $songNumber = 0;
 $jsonArray = '';
 
-if (isset($_POST['SubmitGProcessPlaylist']) ) {
- 
-      $redirect = "Location: ".$_SESSION['googleplaylisturl'];
-       header($redirect);
-      exit;  
-     
-
-  
- 
-}
  
 ?>
 
@@ -102,10 +92,10 @@ if (isset($_POST['SubmitGProcessPlaylist']) ) {
     ?>
 <script>
   function putGPlaylist1() {
-    console.log('inside putPlayGlist1');
+   
     var passedArray = document.getElementById('phpArray').value;
     localStorage.googlePlaylist = passedArray;
-    console.log(localStorage.googlePlaylist);
+  
   }
 </script>
 </div>

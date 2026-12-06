@@ -1,6 +1,6 @@
 const main = document.getElementById("main");
 const startplayist = document.getElementById("startplaylist");
-const randomBtn = document.getElementById("randomBtn");
+
 const playBtn = document.getElementById("play");
 const prevBtn = document.getElementById("prev");
 const nextBtn = document.getElementById("next");
@@ -110,9 +110,7 @@ function processBoxClick(event) {
     audioPlay(playList[playListIX]);
   }
 }
-randomBtn.addEventListener("click", () => {
-  createPlaylist();
-});
+
 function createPlaylist() {
   let totalSongs = 0;
   let duration = 0;

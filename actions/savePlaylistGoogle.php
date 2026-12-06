@@ -106,3 +106,18 @@ if (isset($fileInfo['playtime_seconds'])) {
 
 
 ?>
+<script>
+  document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    putGPlaylist1();
+    // Use sendBeacon so the browser finishes the request even if the tab closes
+    navigator.sendBeacon("/log-exit", JSON.stringify({ time: Date.now() }));
+  }
+});
+  function putGPlaylist1() {
+    console.log('inside putPlayGlist1');
+    var passedArray = document.getElementById('phpArray').value;
+    localStorage.googlePlaylist = passedArray;
+    console.log(localStorage.googlePlaylist);
+  }
+</script>
