@@ -70,11 +70,11 @@ if (is_dir($dir)){
       echo '<li><a href="findSong.php"> Find a Song</a></li>';
 
       echo '<li><a href="manageRequests.php"> Manage Request Songs</a></li>';
-        echo '<li><a href="showdrive.php">Robo DJ Google Drive Songs</a></li>';
+        echo '<li><a href="showdrive.php">Google Drive Songs and Functions</a></li>';
 
    } else {
 
-       echo '<li><a href="login.php">Login With Userid from SBBALLROOM Website to use ROBO DJ</a></li>';
+       echo '<li ><a style="color: red" href="login.php">Login With Userid from SBBALLROOM Website to use ROBO DJ</a></li>';
 
    }
     ?>
