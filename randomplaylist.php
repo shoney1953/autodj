@@ -206,8 +206,8 @@ if (isset($fileInfo['playtime_seconds'])) {
             echo '<thead>';
  
             echo '<tr>';
-            echo '<th>Make Current Playlist?</th>';
-            echo '<th>Delete?</th>';
+            echo '<th>Make Current?</th>';
+            echo '<th>Del?</th>';
             echo '<th>ID</th>';
             echo '<th>Playlist Name</th>';
             echo '<th>Description</th>';
@@ -223,9 +223,9 @@ if (isset($fileInfo['playtime_seconds'])) {
                 $pd = 'viewGlist.php?id=';
                  $pd .= $playlist["id"];
                   echo '<tr>';
-                   echo "<td><input type='checkbox' name='".$mc."'></td>";
-                  echo "<td><input type='checkbox' name='".$dp."'></td>";
-                   echo '<td><a href="'.$pd.'">'.$playlist['id'].'</a></td>';
+                   echo "<td title='check to make current'><input type='checkbox' name='".$mc."'></td>";
+                  echo "<td title='check to delete'><input type='checkbox' name='".$dp."'></td>";
+                   echo '<td title="click to display playlist songs"><a href="'.$pd.'">'.$playlist['id'].'</a></td>';
                   echo '<td>'.$playlist['name'].'</td>';
                   echo '<td>'.$playlist['description'].'</td>';
                   echo '<td>'.$playlist['duration'].'</td>';
@@ -248,9 +248,9 @@ if (isset($fileInfo['playtime_seconds'])) {
             echo '<thead>';
    
             echo '<tr>';
-            echo '<th>User Name</th>';
+            echo '<th>Owner</th>';
             echo '<th>ID</th>';
-            echo '<th>Make Current Playlist?</th>';
+            echo '<th>Make Current?</th>';
             echo '<th>Playlist Name</th>';            
           echo '<th>Description</th>';
           echo '<th>Duration</th>';
@@ -265,8 +265,8 @@ if (isset($fileInfo['playtime_seconds'])) {
                  $pd .= $aplaylist["id"];
                   echo '<tr>';
                   echo '<td>'.$aplaylist['username'].'</td>';
-                  echo '<td><a href="'.$pd.'">'.$aplaylist['id'].'</a></td>';
-                   echo "<td><input type='checkbox' name='".$mc."'></td>";
+                  echo '<td title="click to display playlist"><a href="'.$pd.'">'.$aplaylist['id'].'</a></td>';
+                   echo "<td title='check to make current playlist'><input type='checkbox' name='".$mc."'></td>";
                   echo '<td>'.$aplaylist['name'].'</td>';
                   echo '<td>'.$aplaylist['description'].'</td>';
                    echo '<td>'.$aplaylist['duration'].'</td>';

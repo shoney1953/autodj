@@ -1115,6 +1115,9 @@ td {
     margin: 5px 0;
     z-index: 10;
   }
+  .button-container2 {
+    grid-template-columns: repeat(1, max-content);
+  }
 }
 
 @media (max-width: 520px) {
@@ -1178,7 +1181,7 @@ td {
   }
 
   table {
-    width: 90%;
+    width: 60%;
     padding: 2px;
     margin: 5px;
     border: 1px solid var(--black3);
@@ -1221,18 +1224,7 @@ td {
   thead th {
     color: var(--button-background3);
   }
-  table {
-    width: 90%;
-    border-spacing: 5px;
-    margin: 5px;
-    padding: 5px;
-    table-layout: auto;
-    align-items: left;
-    justify-content: left;
-    word-wrap: break-word;
-    border-collapse: collapse;
-  }
-  .table_small {
+  */ .table_small {
     width: 60%;
     border-spacing: 5px;
     table-layout: auto;
