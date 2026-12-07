@@ -34,9 +34,10 @@ date_default_timezone_set("America/Phoenix");
     <div class="container-section ">
     <section id="login" class="content">
         
-        <div class="form-grid1">
+        <div class="form-box">
    
-        <h1 class="section-header">Please Login</h1>
+        <fieldset>
+            <legend>Please Enter Your User Information from the SaddleBrooke Ballroom Dance Club</legend>
             <form method="POST" action="actions/logIn.php">
                 <div class="form-grid-div">
 
@@ -46,9 +47,10 @@ date_default_timezone_set("America/Phoenix");
                 <input type="password" name="password" required minlength="8"><br>
 
                 <br>
-                <button class="musicType-Btn" type="submit" name="SubmitLogIN">Login</button><br>
+                <button class="submit-Btn" type="submit" name="SubmitLogIN">Login</button><br>
                 </div>
         </form>
+        </fieldset>
         </div>
     </section>
     </div>
