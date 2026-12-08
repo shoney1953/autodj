@@ -72,11 +72,7 @@ if (is_dir($dir)){
       echo '<li><a href="manageRequests.php"> Manage Request Songs</a></li>';
         echo '<li><a href="showdrive.php">Google Drive Songs and Functions</a></li>';
 
-   } else {
-
-       echo '<li ><a style="color: red" href="login.php">Login With Userid from SBBALLROOM Website to use ROBO DJ</a></li>';
-
-   }
+   } 
     ?>
       </ul>
     </div>
@@ -85,6 +81,9 @@ if (is_dir($dir)){
   <body>
     <div class="link-container">
   <?php
+     if (!isset($_SESSION['username'])) {
+      echo '<h3><a style="color: red" href="login.php">Login With Userid from SBBALLROOM Website to use ROBO DJ</a></h3>';
+     }
   if (!isset($_SESSION['username'])) {
       echo "<h3>Welcome to the SaddleBrooke Ballroom Dance Club Automated Music Player</h3>";     
      } 

@@ -39,7 +39,7 @@ session_start();
     </div>
 </nav>
 
- <div id="popUp">
+ <div class="container">
   <fieldset>
   <legend>Modify the number of songs for each music type to be included in the playlist (Min 0, Max 10) and click on Create Playlist below </legend>
     

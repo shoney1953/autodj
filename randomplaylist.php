@@ -200,7 +200,7 @@ if (isset($fileInfo['playtime_seconds'])) {
             
           if ($num_playlists > 0) {
             echo '<fieldset>';
-            echo '<legend>Your Saved Playlists Click on ID for Description</legend>';
+            echo '<legend>Your Saved Playlists Click on ID for Song List</legend>';
             echo '<table>';
   
             echo '<thead>';
@@ -242,7 +242,7 @@ if (isset($fileInfo['playtime_seconds'])) {
           }
            if ($num_playlists > 0) {
                         echo '<fieldset>';
-            echo '<legend>Other Saved Playlists Click on ID for Description</legend>'; 
+            echo '<legend>Other Saved Playlists Click on ID for Song List</legend>'; 
             echo '<table>';
 
             echo '<thead>';

@@ -14,6 +14,7 @@ session_start();
  $songArray = [];
 
  if (isset($_POST['addPlaylistSong'])) {
+  if (isset($_POST['DanceType'])) {
    $danceType = strtoupper($_POST['DanceType']);
 
    foreach($folders as $folder) {
@@ -22,7 +23,7 @@ session_start();
      }
      $folderIX++;
    }
-  
+ }
  }
 
 ?>
@@ -49,9 +50,9 @@ session_start();
 
    if (isset($_SESSION['username'])) {
     
-      echo '<li><a href="logout.php">Logout</a></li>';
-      echo '<li><a href="index.php" > Home</a></li>';
-       echo '<li><a href="randomplaylist.php" onclick="getGPlaylist1()">Google Drive Playlists</a></li>';
+      echo '<li><a href="../logout.php">Logout</a></li>';
+      echo '<li><a href="../index.php" > Home</a></li>';
+       echo '<li><a href="../randomplaylist.php" onclick="getGPlaylist1()">Google Drive Playlists</a></li>';
        
 
    } 

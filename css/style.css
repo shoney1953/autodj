@@ -543,7 +543,7 @@ h4 {
   padding: 4px 4px;
   margin-top: 20px;
   margin-bottom: 10px;
-  margin-left: 20px;
+  margin-left: 50px;
   justify-items: center;
 }
 
@@ -964,8 +964,12 @@ td {
     padding: 4px 4px;
     margin-top: 10px;
     margin-bottom: 5px;
-    margin-left: 10px;
+    margin-left: 50px;
     justify-items: left;
+  }
+  .form-box6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 
@@ -1093,7 +1097,7 @@ td {
     padding: 4px 4px;
     margin-top: 5px;
     margin-bottom: 5px;
-    margin-left: 5px;
+    margin-left: 50px;
     justify-items: left;
   }
   .box h4 {
@@ -1117,6 +1121,10 @@ td {
   }
   .button-container2 {
     grid-template-columns: repeat(1, max-content);
+  }
+  .form-box6 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -1236,6 +1244,10 @@ td {
   td {
     text-align: left;
   }
+  .form-box6 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 @media (max-width: 380px) {
   .link-container {
@@ -1249,5 +1261,9 @@ td {
   }
   .main3 {
     margin-top: 10%;
+  }
+  .form-box6 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
   }
 }
