@@ -150,7 +150,7 @@ oldiesfast = new Dance(
 oldiesfast.setBtn();
 
 oldiesslow = new Dance(
-  "Oldies Fast",
+  "Oldies Slow",
   songTitles[13],
   1,
   "Special",
